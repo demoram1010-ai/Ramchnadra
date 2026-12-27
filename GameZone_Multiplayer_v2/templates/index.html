@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GameZone Multiplayer</title><link rel="stylesheet" href="/static/style.css">
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script></head>
+<body><header><div class="logo">🎮 GameZone</div><span>Play together. Anywhere.</span></header>
+<main>
+<section id="home" class="panel">
+<h1>Choose your game</h1><p class="muted">Friends ke saath online ya computer ke against khelo.</p>
+<label>Your name</label><input id="playerName" maxlength="18" placeholder="Apna naam">
+<div class="games" id="games">
+<button class="game selected" data-game="chess">♟️ Chess <small>2 players</small></button>
+<button class="game" data-game="ludo">🎲 Ludo <small>2–4 players</small></button>
+<button class="game" data-game="tictactoe">⭕ Tic Tac Toe <small>2 players</small></button>
+<button class="game" data-game="connect4">🔴 Connect Four <small>2 players</small></button>
+<button class="game" data-game="snl">🐍 Snake & Ladder <small>2–4 players</small></button>
+</div>
+<div class="actions"><button id="create">Create room</button><button id="vsai" class="secondary">Play vs Computer</button></div>
+<div class="join"><input id="roomCode" placeholder="6-digit room code" maxlength="6"><button id="join" class="secondary">Join room</button></div>
+<p id="notice" role="status"></p>
+</section>
+<section id="lobby" class="panel hidden"><h2>Room <strong id="code"></strong></h2><button id="copy" class="secondary small">Copy code</button>
+<p class="muted">Ye code apne friend ko bhejo.</p><div id="players"></div><button id="start">Start game</button><button id="back" class="secondary">Home</button></section>
+<section id="play" class="panel hidden"><div class="gamehead"><div><h2 id="gameTitle"></h2><p id="turnInfo" class="muted"></p></div><div><b id="roomLabel"></b><button id="leave" class="secondary small">Leave</button></div></div>
+<div id="board" class="board"></div><div id="controls"></div><p id="gameStatus"></p></section>
+</main><footer>GameZone Multiplayer · Server-validated turns</footer><script src="/static/app.js"></script></body></html>
